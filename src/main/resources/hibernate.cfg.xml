@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<hibernate-configuration>
+    <session-factory>
+        <!-- 1. PostgreSQL Database Connection Settings -->
+        <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
+        <property name="hibernate.connection.url">jdbc:postgresql://localhost:5432/postgres</property>
+        <property name="hibernate.connection.username">postgres</property>
+        <property name="hibernate.connection.password">12345678</property>
+        <!-- 4. Table Creation Strategy -->
+        <!-- 'update' automatically creates/updates database tables based on your Java classes -->
+        <property name="hibernate.dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+
+        <!-- 3. Show and Format SQL in the Terminal -->
+        <property name="hibernate.show_sql">true</property>
+        <!-- <property name="hibernate.format_sql">true</property> -->
+
+        <!-- 4. Table Creation Strategy -->
+        <!-- 'update' automatically creates/updates database tables based on your Java classes -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- 5. Register Your Entity Classes -->
+        <mapping class="com.hibernate.Student"/>
+
+    </session-factory>
+</hibernate-configuration>
